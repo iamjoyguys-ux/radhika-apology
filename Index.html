@@ -1,0 +1,618 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Radhika ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:radial-gradient(ellipse at top,#42134f,#100817 65%,#08040d);
+ color:#fff0fa;
+ font-family:Poppins,sans-serif;
+ text-align:center;
+ min-height:100vh;
+ overflow-x:hidden;
+}
+
+section{
+ min-height:100vh;
+ padding:55px 22px;
+ display:none;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ position:relative;
+}
+
+section.active{display:flex}
+
+h1,h2{
+ font-family:'Cormorant Garamond',serif;
+ color:#ffd7f3;
+ text-shadow:0 0 15px #d75bff,0 0 35px #a52bcb;
+}
+
+h1{font-size:clamp(42px,10vw,65px);margin:12px}
+h2{font-size:38px;margin:12px}
+
+p{
+ line-height:1.9;
+ font-size:15px;
+ color:#f5dff4;
+}
+
+.card{
+ width:min(100%,480px);
+ background:rgba(255,255,255,.07);
+ border:1px solid rgba(255,190,255,.25);
+ border-radius:22px;
+ padding:25px 22px;
+ box-shadow:0 0 35px rgba(190,65,255,.18);
+ backdrop-filter:blur(10px);
+}
+
+button{
+ border:0;
+ border-radius:30px;
+ padding:13px 27px;
+ margin:12px 5px;
+ color:white;
+ font-family:Poppins,sans-serif;
+ font-size:14px;
+ background:linear-gradient(100deg,#a52bc9,#ed6ab7);
+ box-shadow:0 0 20px #a52bc966;
+ cursor:pointer;
+}
+
+button:active{transform:scale(.97)}
+
+.small{font-size:12px;color:#d9b7d9}
+.glow{color:#ffb5ef;text-shadow:0 0 12px #ed64ff}
+
+.letter{
+ text-align:left;
+ white-space:pre-line;
+}
+
+.photo{
+ width:min(75vw,270px);
+ padding:10px 10px 35px;
+ background:#fff8f0;
+ transform:rotate(-3deg);
+ box-shadow:0 8px 35px #0009;
+ margin:20px auto;
+ position:relative;
+ z-index:2;
+}
+
+.photo img{
+ width:100%;
+ display:block;
+}
+
+.photo small{
+ color:#572d55;
+ font-family:'Cormorant Garamond',serif;
+ font-size:20px;
+}
+
+/* MUSIC PLAYER */
+
+.player-photo{
+ width:190px;
+ height:220px;
+ padding:9px 9px 30px;
+ background:#fff8f0;
+ transform:rotate(2deg);
+ margin:10px auto 20px;
+ box-shadow:0 0 30px #d65aff66;
+}
+
+.player-photo img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+}
+
+.player-photo small{color:#582b55}
+
+#progress{
+ width:100%;
+ accent-color:#e47bd8;
+}
+
+.player-controls{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:18px;
+}
+
+.time{
+ display:flex;
+ justify-content:space-between;
+ font-size:11px;
+ color:#e5c7e8;
+}
+
+/* FALLING PETALS */
+
+#petals{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ overflow:hidden;
+ z-index:5;
+}
+
+.petal{
+ position:absolute;
+ top:-30px;
+ animation:fall linear infinite;
+ opacity:.8;
+}
+
+@keyframes fall{
+ to{
+  transform:translateY(110vh) rotate(600deg);
+  opacity:0;
+ }
+}
+
+/* SPIDER LILY GARDEN DECORATIONS */
+
+.garden-scene{
+ position:relative;
+ width:min(100%,430px);
+ min-height:390px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+}
+
+.spider-lily{
+ position:absolute;
+ width:125px;
+ height:125px;
+ z-index:3;
+ pointer-events:none;
+ opacity:0;
+ transform:scale(.05) rotate(-25deg);
+ filter:drop-shadow(0 0 8px #ff174e);
+ animation:lilyPop 1.1s cubic-bezier(.17,.89,.32,1.49) forwards,
+          lilyGlow 3s ease-in-out 1.1s infinite;
+}
+
+.spider-lily svg{
+ width:100%;
+ height:100%;
+ overflow:visible;
+}
+
+.spider-lily path{
+ fill:none;
+ stroke:#ff315d;
+ stroke-width:3.5;
+ stroke-linecap:round;
+ stroke-linejoin:round;
+}
+
+.spider-lily .inner{
+ stroke:#ff9bad;
+ stroke-width:1.7;
+}
+
+.spider-lily .stamen{
+ stroke:#ff647f;
+ stroke-width:1.8;
+}
+
+.spider-lily circle{
+ fill:#ffb0a9;
+}
+
+.lily-one{
+ top:3px;
+ left:0;
+ animation-delay:.2s,1.3s;
+}
+
+.lily-two{
+ top:35px;
+ right:0;
+ transform:scale(.05) rotate(25deg);
+ animation-delay:.7s,1.8s;
+}
+
+.lily-three{
+ bottom:0;
+ left:4px;
+ transform:scale(.05) rotate(-40deg);
+ animation-delay:1.2s,2.3s;
+}
+
+@keyframes lilyPop{
+ 0%{
+  opacity:0;
+  transform:scale(.05) rotate(-35deg);
+ }
+ 65%{
+  opacity:1;
+  transform:scale(1.2) rotate(8deg);
+ }
+ 100%{
+  opacity:1;
+  transform:scale(1) rotate(0deg);
+ }
+}
+
+@keyframes lilyGlow{
+ 0%,100%{
+  filter:drop-shadow(0 0 7px #ff174e);
+ }
+ 50%{
+  filter:drop-shadow(0 0 19px #ff315d);
+ }
+}
+
+/* FINAL CONFESSION */
+
+.final-love{
+ font-family:'Cormorant Garamond',serif;
+ font-size:clamp(38px,10vw,58px);
+ color:#ffb5e8;
+ text-shadow:0 0 18px #f14cff,0 0 40px #b42bd8;
+ line-height:1.1;
+}
+</style>
+</head>
+
+<body>
+
+<div id="petals"></div>
+
+<!-- 1. WELCOME PAGE -->
+
+<section class="active" id="welcome">
+ <div class="small">A little something made with love</div>
+ <h1>Hey, Jaanu ❤️</h1>
+ <p>
+  I made a little something for you.<br>
+  Please take a moment and open it.
+ </p>
+ <button onclick="goTo('music')">Open this, Jaanu 💌</button>
+</section>
+
+
+<!-- 2. MUSIC PAGE -->
+
+<section id="music">
+ <div class="small">A song, just for you 💜</div>
+ <h1>For Radhika</h1>
+
+ <div class="card">
+
+  <div class="player-photo">
+   <img src="https://i.ibb.co/CTCjf5C/IMG-20261013-WA0008.jpg" alt="Radhika">
+   <small>Radhika ❤️</small>
+  </div>
+
+  <h2 class="glow">Radhika</h2>
+  <p class="small">A little piece of my heart</p>
+  <p>Aaj Din Chadheya</p>
+
+  <audio id="song" preload="metadata">
+   <source src="https://res.cloudinary.com/lvnexbb1/video/upload/v1795644283/Aaj_Din_Chadheya_-lyrics_Rahat_Fateh_Ali_Khan_Love_Aaj_Kal_LYRICS_-_Cinephile_s_Corner.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="player-controls">
+   <button id="playBtn" onclick="toggleMusic()">▶ Play</button>
+  </div>
+
+  <input id="progress" type="range" min="0" max="100" value="0">
+
+  <div class="time">
+   <span id="current">0:00</span>
+   <span id="duration">0:00</span>
+  </div>
+
+  <p class="small" id="musicStatus">
+   Press play whenever you're ready ❤️
+  </p>
+
+ </div>
+
+ <button onclick="goTo('apology')">Continue ❤️</button>
+</section>
+
+
+<!-- 3. APOLOGY LETTER -->
+
+<section id="apology">
+ <h2>I'm Sorry, Jaanu ❤️</h2>
+
+ <div class="card letter">
+Jaanu, kal jo bhi hua, uske liye I'm genuinely sorry.
+Mujhe tujhse aise baat nahi karni chahiye thi.
+I know sometimes I mess things up, but trust me,
+mera intention kabhi tujhe hurt karne ka nahi hota.
+
+Tu mere liye genuinely special hai.
+Maybe main har baar perfectly express nahi kar pata,
+but I really don't want things to become weird between us.
+
+Mai tujhe khona afford ni kr skta.
+Not because I expect anything from you,
+but because having you in my life means a lot to me.
+
+Tu meri nahi bhi hui, fir bhi tujhe hurt karna
+will always be something I'll feel guilty about.
+
+I'm sorry, Jaanu. ❤️
+
+— Your Joshua
+ </div>
+
+ <button onclick="goTo('garden')">One more thing... 🌷</button>
+</section>
+
+
+<!-- 4. PHOTO GARDEN WITH POPPING SPIDER LILIES -->
+
+<section id="garden">
+ <h2>A Little Memory 🌸</h2>
+
+ <div class="garden-scene">
+
+  <!-- RED SPIDER LILY 1 -->
+  <div class="spider-lily lily-one">
+   <svg viewBox="0 0 120 120">
+    <g>
+     <path d="M60 70 Q20 40 8 8 Q43 20 60 70"/>
+     <path d="M60 70 Q42 24 58 2 Q77 31 60 70"/>
+     <path d="M60 70 Q77 27 112 8 Q99 47 60 70"/>
+     <path d="M60 70 Q88 55 116 60 Q92 85 60 70"/>
+     <path d="M60 70 Q30 55 4 62 Q24 86 60 70"/>
+     <path d="M60 70 Q43 88 48 116 Q68 96 60 70"/>
+    </g>
+    <g class="inner">
+     <path d="M60 70 Q30 32 12 13"/>
+     <path d="M60 70 Q54 26 58 6"/>
+     <path d="M60 70 Q91 34 108 13"/>
+    </g>
+    <g class="stamen">
+     <path d="M60 70 Q34 37 28 23"/>
+     <path d="M60 70 Q48 33 45 14"/>
+     <path d="M60 70 Q62 28 65 10"/>
+     <path d="M60 70 Q76 37 86 19"/>
+     <path d="M60 70 Q93 54 104 48"/>
+    </g>
+    <circle cx="28" cy="23" r="2"/>
+    <circle cx="45" cy="14" r="2"/>
+    <circle cx="65" cy="10" r="2"/>
+    <circle cx="86" cy="19" r="2"/>
+    <circle cx="104" cy="48" r="2"/>
+   </svg>
+  </div>
+
+  <!-- RED SPIDER LILY 2 -->
+  <div class="spider-lily lily-two">
+   <svg viewBox="0 0 120 120">
+    <g>
+     <path d="M60 70 Q20 40 8 8 Q43 20 60 70"/>
+     <path d="M60 70 Q42 24 58 2 Q77 31 60 70"/>
+     <path d="M60 70 Q77 27 112 8 Q99 47 60 70"/>
+     <path d="M60 70 Q88 55 116 60 Q92 85 60 70"/>
+     <path d="M60 70 Q30 55 4 62 Q24 86 60 70"/>
+     <path d="M60 70 Q43 88 48 116 Q68 96 60 70"/>
+    </g>
+    <g class="inner">
+     <path d="M60 70 Q30 32 12 13"/>
+     <path d="M60 70 Q54 26 58 6"/>
+     <path d="M60 70 Q91 34 108 13"/>
+    </g>
+    <g class="stamen">
+     <path d="M60 70 Q34 37 28 23"/>
+     <path d="M60 70 Q48 33 45 14"/>
+     <path d="M60 70 Q62 28 65 10"/>
+     <path d="M60 70 Q76 37 86 19"/>
+     <path d="M60 70 Q93 54 104 48"/>
+    </g>
+    <circle cx="28" cy="23" r="2"/>
+    <circle cx="45" cy="14" r="2"/>
+    <circle cx="65" cy="10" r="2"/>
+    <circle cx="86" cy="19" r="2"/>
+    <circle cx="104" cy="48" r="2"/>
+   </svg>
+  </div>
+
+  <!-- RED SPIDER LILY 3 -->
+  <div class="spider-lily lily-three">
+   <svg viewBox="0 0 120 120">
+    <g>
+     <path d="M60 70 Q20 40 8 8 Q43 20 60 70"/>
+     <path d="M60 70 Q42 24 58 2 Q77 31 60 70"/>
+     <path d="M60 70 Q77 27 112 8 Q99 47 60 70"/>
+     <path d="M60 70 Q88 55 116 60 Q92 85 60 70"/>
+     <path d="M60 70 Q30 55 4 62 Q24 86 60 70"/>
+     <path d="M60 70 Q43 88 48 116 Q68 96 60 70"/>
+    </g>
+    <g class="inner">
+     <path d="M60 70 Q30 32 12 13"/>
+     <path d="M60 70 Q54 26 58 6"/>
+     <path d="M60 70 Q91 34 108 13"/>
+    </g>
+    <g class="stamen">
+     <path d="M60 70 Q34 37 28 23"/>
+     <path d="M60 70 Q48 33 45 14"/>
+     <path d="M60 70 Q62 28 65 10"/>
+     <path d="M60 70 Q76 37 86 19"/>
+     <path d="M60 70 Q93 54 104 48"/>
+    </g>
+    <circle cx="28" cy="23" r="2"/>
+    <circle cx="45" cy="14" r="2"/>
+    <circle cx="65" cy="10" r="2"/>
+    <circle cx="86" cy="19" r="2"/>
+    <circle cx="104" cy="48" r="2"/>
+   </svg>
+  </div>
+
+  <!-- OLD PHOTO: KEEPING IT SEPARATE -->
+  <div class="photo">
+   <img src="https://i.ibb.co/LzNg5jVx/IMG-20261013-WA0005.jpg" alt="Our memory">
+   <small>A little memory to keep ❤️</small>
+  </div>
+
+ </div>
+
+ <p>Some moments deserve to be kept close.</p>
+ <button onclick="goTo('hug')">Next ❤️</button>
+</section>
+
+
+<!-- 5. VIRTUAL HUG -->
+
+<section id="hug">
+ <h2>Come here, Jaanu 🥺</h2>
+
+ <div class="card">
+  <p>Can I send you a virtual hug?</p>
+  <div style="font-size:65px">🫂</div>
+  <button onclick="sendHug()">Accept hug ❤️</button>
+  <p id="hugMessage" class="glow"></p>
+ </div>
+
+ <button onclick="goTo('final')">One last thing...</button>
+</section>
+
+
+<!-- 6. FINAL CONFESSION -->
+
+<section id="final">
+ <div class="small">And one last answer... 💜</div>
+
+ <h2>Tune mujhse poochha tha na,</h2>
+
+ <div class="card">
+  <p>kya surety hai ki ye pyar hai ya attraction?</p>
+
+  <p>I've thought about it.</p>
+
+  <p>And I don't want to hide my answer anymore.</p>
+
+  <div class="final-love">
+   I LOVE YOU<br>
+   RADHIKA ❤️
+  </div>
+
+  <p>That's my answer. No pressure, just honesty.</p>
+ </div>
+
+ <p class="glow">Always yours, Joshua ❤️</p>
+</section>
+
+
+<script>
+
+/* PAGE NAVIGATION */
+
+function goTo(id){
+ document.querySelectorAll('section').forEach(s=>{
+  s.classList.remove('active');
+ });
+
+ document.getElementById(id).classList.add('active');
+ window.scrollTo(0,0);
+
+ /* REPLAY THE SPIDER LILY POP ANIMATION WHEN GARDEN OPENS */
+ if(id==='garden'){
+  document.querySelectorAll('.spider-lily').forEach(lily=>{
+   lily.style.animation='none';
+   void lily.offsetWidth;
+   lily.style.animation='';
+  });
+ }
+}
+
+
+/* MUSIC PLAYER */
+
+const song=document.getElementById('song');
+const playBtn=document.getElementById('playBtn');
+const progress=document.getElementById('progress');
+
+function toggleMusic(){
+ if(song.paused){
+  song.play().then(()=>{
+   playBtn.textContent='❚❚ Pause';
+   document.getElementById('musicStatus').textContent='Playing for you ❤️';
+  }).catch(()=>{
+   document.getElementById('musicStatus').textContent='Could not play. Check your internet connection or song link.';
+  });
+ }else{
+  song.pause();
+  playBtn.textContent='▶ Play';
+ }
+}
+
+song.addEventListener('loadedmetadata',()=>{
+ document.getElementById('duration').textContent=formatTime(song.duration);
+});
+
+song.addEventListener('timeupdate',()=>{
+ if(song.duration){
+  progress.value=(song.currentTime/song.duration)*100;
+  document.getElementById('current').textContent=formatTime(song.currentTime);
+ }
+});
+
+song.addEventListener('ended',()=>{
+ playBtn.textContent='▶ Play';
+});
+
+progress.addEventListener('input',()=>{
+ if(song.duration){
+  song.currentTime=(progress.value/100)*song.duration;
+ }
+});
+
+function formatTime(t){
+ if(!isFinite(t))return '0:00';
+ let m=Math.floor(t/60);
+ let s=Math.floor(t%60);
+ return m+':'+(s<10?'0':'')+s;
+}
+
+
+/* VIRTUAL HUG */
+
+function sendHug(){
+ document.getElementById('hugMessage').textContent=
+ 'Biggest virtual hug for you, Jaanu! 🫂❤️';
+}
+
+
+/* FALLING FLOWER PETALS */
+
+for(let i=0;i<24;i++){
+ let p=document.createElement('div');
+ p.className='petal';
+ p.textContent=['🌸','💗','🌷','✿'][Math.floor(Math.random()*4)];
+ p.style.left=Math.random()*100+'%';
+ p.style.animationDuration=(6+Math.random()*9)+'s';
+ p.style.animationDelay=(Math.random()*8)+'s';
+ p.style.fontSize=(12+Math.random()*15)+'px';
+ document.getElementById('petals').appendChild(p);
+}
+
+</script>
+
+</body>
+</html>
